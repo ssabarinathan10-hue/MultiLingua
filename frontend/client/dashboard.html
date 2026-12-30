@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Client Dashboard — MultiLingua</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+  <nav class="navbar navbar-dark px-4" style="background:#0F2557;">
+    <span class="navbar-brand fw-bold">MultiLingua Client Portal</span>
+    <div class="d-flex align-items-center gap-3 text-white">
+      <span id="userName" class="small"></span>
+      <button class="btn btn-sm btn-outline-light" onclick="logout()">Logout</button>
+    </div>
+  </nav>
+
+  <div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h4 class="fw-bold mb-0" id="companyTitle">Company Overview</h4>
+      <a href="/api/client/reports?format=pdf" target="_blank" class="btn btn-primary btn-sm">Download Monthly PDF</a>
+    </div>
+
+    <div class="row g-3 mb-4">
+      <div class="col-md-3"><div class="card p-3"><div class="small text-muted">Current Package</div><div class="h5 fw-bold mb-0" id="cPkg">-</div></div></div>
+      <div class="col-md-3"><div class="card p-3"><div class="small text-muted">Calls Used</div><div class="h5 fw-bold mb-0" id="cCalls">-</div></div></div>
+      <div class="col-md-3"><div class="card p-3"><div class="small text-muted">Messages Used</div><div class="h5 fw-bold mb-0" id="cMsgs">-</div></div></div>
+      <div class="col-md-3"><div class="card p-3"><div class="small text-muted">Working Hours</div><div class="h5 fw-bold mb-0" id="cHours">-</div></div></div>
+    </div>
+
+    <div class="card p-3">
+      <h5 class="fw-bold mb-3">Payment History</h5>
+      <table class="table table-sm">
+        <thead><tr><th>Date</th><th>Package</th><th>Amount</th><th>Method</th><th>Status</th></tr></thead>
+        <tbody id="paymentsTable"><tr><td colspan="5" class="text-muted">Loading...</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="/js/config.js"></script>
+  <script src="/js/auth.js"></script>
+  <script>
+    (async () => {
+      const user = await checkAuth('client');
+      if (!user) return;
+      document.getElementById('userName').textContent = user.name;
+
+      const [profRes, usageRes, payRes] = await Promise.all([
+        apiFetch('/api/client/profile'),
+        apiFetch('/api/client/usage'),
+        apiFetch('/api/client/payments')
+      ]);
+      const profile = (await profRes.json()).data;
+      const usage = (await usageRes.json()).data;
+      const payments = (await payRes.json()).data;
+
+      document.getElementById('companyTitle').textContent = profile.company_name;
+      document.getElementById('cPkg').textContent = usage.hasSubscription ? usage.subscription.package_name : 'None';
+      document.getElementById('cCalls').textContent = `${usage.callsUsed} / ${usage.callLimit}`;
+      document.getElementById('cMsgs').textContent = `${usage.messagesUsed} / ${usage.messageLimit}`;
+      document.getElementById('cHours').textContent = `${usage.workingHoursUsed} / ${usage.workingHoursLimit} hrs`;
+
+      document.getElementById('paymentsTable').innerHTML = payments.map(p => `
+        <tr>
+          <td>${p.payment_date}</td>
+          <td>${p.package_name}</td>
+          <td>₹${p.amount}</td>
+          <td>${p.payment_method}</td>
+          <td><span class="badge bg-secondary">${p.payment_status}</span></td>
+        </tr>
+      `).join('') || '<tr><td colspan="5" class="text-muted">No payments found.</td></tr>';
+    })();
+  </script>
+</body>
+</html>

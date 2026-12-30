@@ -1,0 +1,1029 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MultiLingua — Breaking Language Barriers. Connecting Businesses.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <style>/* ==========================================================================
+   MultiLingua SaaS Platform — Design System & Global Stylesheet
+   Light Theme: Dark Blue (#0F2557), Crisp White (#FFFFFF), Subtle Purple (#6D28D9)
+   ========================================================================== */
+
+:root {
+  --ml-navy: #0F2557;
+  --ml-navy-dark: #0A193B;
+  --ml-navy-light: #1E3A8A;
+  --ml-purple: #6D28D9;
+  --ml-purple-soft: #EDE9FE;
+  --ml-purple-mid: #8B5CF6;
+  --ml-bg: #F8FAFC;
+  --ml-surface: #FFFFFF;
+  --ml-surface-alt: #F1F5F9;
+  --ml-border: #E2E8F0;
+  --ml-text: #0F172A;
+  --ml-text-muted: #64748B;
+  --ml-text-light: #94A3B8;
+  --ml-success: #059669;
+  --ml-success-soft: #D1FAE5;
+  --ml-warning: #D97706;
+  --ml-warning-soft: #FEF3C7;
+  --ml-danger: #DC2626;
+  --ml-danger-soft: #FEE2E2;
+  --ml-info: #0284C7;
+  --ml-info-soft: #E0F2FE;
+
+  --ml-sidebar-width: 264px;
+  --ml-topbar-height: 68px;
+  --ml-radius-sm: 8px;
+  --ml-radius-md: 12px;
+  --ml-radius-lg: 16px;
+  --ml-shadow-sm: 0 1px 2px rgba(15, 37, 87, 0.04);
+  --ml-shadow-md: 0 4px 16px rgba(15, 37, 87, 0.06);
+  --ml-shadow-lg: 0 12px 32px rgba(15, 37, 87, 0.10);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--ml-bg);
+  color: var(--ml-text);
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6, .font-display {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  letter-spacing: -0.02em;
+  color: var(--ml-navy);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Buttons & Interactive Controls
+   ========================================================================== */
+.btn-ml-primary {
+  background-color: var(--ml-navy);
+  border-color: var(--ml-navy);
+  color: #FFFFFF;
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 0.55rem 1.2rem;
+  transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.btn-ml-primary:hover, .btn-ml-primary:focus {
+  background-color: var(--ml-navy-light);
+  border-color: var(--ml-navy-light);
+  color: #FFFFFF;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(15, 37, 87, 0.18);
+}
+
+.btn-ml-accent {
+  background-color: var(--ml-purple);
+  border-color: var(--ml-purple);
+  color: #FFFFFF;
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 0.55rem 1.2rem;
+  transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.btn-ml-accent:hover, .btn-ml-accent:focus {
+  background-color: #5B21B6;
+  border-color: #5B21B6;
+  color: #FFFFFF;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(109, 40, 217, 0.22);
+}
+
+.btn-ml-outline {
+  background-color: #FFFFFF;
+  border: 1px solid var(--ml-border);
+  color: var(--ml-navy);
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 0.55rem 1.2rem;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+.btn-ml-outline:hover {
+  background-color: var(--ml-surface-alt);
+  border-color: #CBD5E1;
+  color: var(--ml-navy);
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   Dashboard App Shell (Sidebar + Topbar + Main Content)
+   ========================================================================== */
+.app-wrapper {
+  display: flex;
+  min-height: 1024px;
+  width: 100%;
+}
+
+.app-sidebar {
+  width: var(--ml-sidebar-width);
+  background-color: var(--ml-surface);
+  border-right: 1px solid var(--ml-border);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 1040;
+  transition: transform 0.25s ease, width 0.25s ease;
+}
+
+.app-sidebar-header {
+  height: var(--ml-topbar-height);
+  padding: 0 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--ml-border);
+}
+
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--ml-navy);
+}
+
+.brand-logo:hover {
+  color: var(--ml-navy);
+}
+
+.sidebar-role-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.25rem 0.6rem;
+  border-radius: 6px;
+  background-color: var(--ml-purple-soft);
+  color: var(--ml-purple);
+  margin: 1rem 1.25rem 0.5rem;
+  display: inline-block;
+  width: fit-content;
+}
+
+.sidebar-nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.5rem 0.85rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.sidebar-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: var(--ml-radius-sm);
+  color: var(--ml-text-muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.sidebar-nav-link i {
+  font-size: 1.1rem;
+  width: 1.25rem;
+  text-align: center;
+}
+
+.sidebar-nav-link:hover {
+  background-color: var(--ml-surface-alt);
+  color: var(--ml-navy);
+}
+
+.sidebar-nav-link.active {
+  background-color: var(--ml-navy);
+  color: #FFFFFF;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(15, 37, 87, 0.15);
+}
+
+.sidebar-nav-link.active i {
+  color: #FFFFFF;
+}
+
+.sidebar-footer {
+  padding: 1rem 1.25rem;
+  border-top: 1px solid var(--ml-border);
+  background-color: #FAFCFF;
+}
+
+.app-main {
+  flex: 1;
+  margin-left: var(--ml-sidebar-width);
+  display: flex;
+  flex-direction: column;
+  min-height: 1024px;
+  min-width: 0;
+  transition: margin-left 0.25s ease;
+}
+
+.app-topbar {
+  height: var(--ml-topbar-height);
+  background-color: var(--ml-surface);
+  border-bottom: 1px solid var(--ml-border);
+  padding: 0 1.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+}
+
+.app-content {
+  flex: 1;
+  padding: 1.75rem;
+}
+
+.app-footer {
+  padding: 1.1rem 1.75rem;
+  border-top: 1px solid var(--ml-border);
+  background-color: var(--ml-surface);
+  color: var(--ml-text-muted);
+  font-size: 0.85rem;
+}
+
+/* Mobile / Tablet Sidebar Collapse */
+.sidebar-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  z-index: 1035;
+}
+
+.sidebar-backdrop.show {
+  display: block;
+}
+
+@media (max-width: 991.98px) {
+  .app-sidebar {
+    transform: translateX(-100%);
+  }
+  .app-sidebar.open {
+    transform: translateX(0);
+    box-shadow: var(--ml-shadow-lg);
+  }
+  .app-main {
+    margin-left: 0;
+  }
+  .app-topbar {
+    padding: 0 1rem;
+  }
+  .app-content {
+    padding: 1.25rem 1rem;
+  }
+}
+
+/* ==========================================================================
+   Cards, KPI Tiles & Tables
+   ========================================================================== */
+.ml-card {
+  background-color: var(--ml-surface);
+  border: 1px solid var(--ml-border);
+  border-radius: var(--ml-radius-lg);
+  box-shadow: var(--ml-shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ml-card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--ml-shadow-md);
+}
+
+.kpi-card {
+  padding: 1.25rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.kpi-icon-box {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.kpi-icon-navy {
+  background-color: #EEF2FF;
+  color: var(--ml-navy);
+}
+
+.kpi-icon-purple {
+  background-color: var(--ml-purple-soft);
+  color: var(--ml-purple);
+}
+
+.kpi-icon-success {
+  background-color: var(--ml-success-soft);
+  color: var(--ml-success);
+}
+
+.kpi-icon-warning {
+  background-color: var(--ml-warning-soft);
+  color: var(--ml-warning);
+}
+
+.kpi-value {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--ml-navy);
+  line-height: 1.2;
+}
+
+.kpi-label {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--ml-text-muted);
+}
+
+/* Tables */
+.ml-table-wrap {
+  overflow-x: auto;
+}
+
+.table.ml-table {
+  margin-bottom: 0;
+  vertical-align: middle;
+}
+
+.table.ml-table thead th {
+  background-color: #F8FAFC;
+  color: var(--ml-text-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid var(--ml-border);
+  padding: 0.85rem 1rem;
+  white-space: nowrap;
+}
+
+.table.ml-table tbody td {
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid #F1F5F9;
+  font-size: 0.88rem;
+  color: var(--ml-text);
+}
+
+.table.ml-table tbody tr:hover {
+  background-color: #F8FAFC;
+}
+
+/* Badges */
+.badge-soft-success {
+  background-color: var(--ml-success-soft);
+  color: var(--ml-success);
+  font-weight: 600;
+  padding: 0.35rem 0.65rem;
+  border-radius: 6px;
+}
+
+.badge-soft-warning {
+  background-color: var(--ml-warning-soft);
+  color: var(--ml-warning);
+  font-weight: 600;
+  padding: 0.35rem 0.65rem;
+  border-radius: 6px;
+}
+
+.badge-soft-danger {
+  background-color: var(--ml-danger-soft);
+  color: var(--ml-danger);
+  font-weight: 600;
+  padding: 0.35rem 0.65rem;
+  border-radius: 6px;
+}
+
+.badge-soft-purple {
+  background-color: var(--ml-purple-soft);
+  color: var(--ml-purple);
+  font-weight: 600;
+  padding: 0.35rem 0.65rem;
+  border-radius: 6px;
+}
+
+.badge-soft-navy {
+  background-color: #E0E7FF;
+  color: var(--ml-navy);
+  font-weight: 600;
+  padding: 0.35rem 0.65rem;
+  border-radius: 6px;
+}
+
+/* Forms */
+.form-control, .form-select {
+  border-radius: 10px;
+  border-color: var(--ml-border);
+  padding: 0.58rem 0.9rem;
+  font-size: 0.9rem;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: var(--ml-purple-mid);
+  box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.12);
+}
+
+/* ==========================================================================
+   Landing Page Specifics
+   ========================================================================== */
+.landing-navbar {
+  background-color: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid var(--ml-border);
+  padding: 0.85rem 0;
+}
+
+.hero-section {
+  background: radial-gradient(circle at 85% 20%, rgba(109, 40, 217, 0.08) 0%, transparent 45%),
+              radial-gradient(circle at 10% 80%, rgba(15, 37, 87, 0.06) 0%, transparent 45%),
+              #FFFFFF;
+  padding: 5rem 0 4.5rem;
+  border-bottom: 1px solid var(--ml-border);
+}
+
+.lang-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  background-color: #F1F5F9;
+  color: var(--ml-navy);
+  font-weight: 600;
+  font-size: 0.85rem;
+  border: 1px solid var(--ml-border);
+}
+
+.pricing-card-featured {
+  border: 2px solid var(--ml-purple);
+  box-shadow: 0 16px 36px rgba(109, 40, 217, 0.10);
+}
+
+/* Auth Pages */
+.auth-wrapper {
+  min-height: 1024px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at top right, rgba(109, 40, 217, 0.08), transparent 40%),
+              radial-gradient(circle at bottom left, rgba(15, 37, 87, 0.07), transparent 40%),
+              var(--ml-bg);
+  padding: 1.5rem;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 460px;
+  background: var(--ml-surface);
+  border: 1px solid var(--ml-border);
+  border-radius: 20px;
+  box-shadow: var(--ml-shadow-lg);
+  padding: 2.25rem;
+}
+
+/* Timer Display */
+.timer-display {
+  font-family: 'Plus Jakarta Sans', monospace;
+  font-size: 3.25rem;
+  font-weight: 700;
+  color: var(--ml-navy);
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+</style>
+</head>
+<body class="bg-white">
+
+  <!-- Navigation Bar -->
+  <nav class="navbar navbar-expand-lg sticky-top landing-navbar">
+    <div class="container">
+      <a class="brand-logo" href="index.html">
+        <svg width="34" height="34" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="36" height="36" rx="10" fill="#0F2557"></rect>
+          <path d="M9 14.5C9 11.4624 11.4624 9 14.5 9H21.5C24.5376 9 27 11.4624 27 14.5C27 17.5376 24.5376 20 21.5 20H16L11.5 23.5V20C10.066 19.2 9 17.0 9 14.5Z" fill="#FFFFFF" fill-opacity="0.95"></path>
+          <circle cx="14.5" cy="14.5" r="1.5" fill="#0F2557"></circle>
+          <circle cx="18" cy="14.5" r="1.5" fill="#6D28D9"></circle>
+          <circle cx="21.5" cy="14.5" r="1.5" fill="#0F2557"></circle>
+          <path d="M16 25.5H23.5C25.9853 25.5 28 23.4853 28 21" stroke="#A78BFA" stroke-width="2.2" stroke-linecap="round"></path>
+        </svg>
+        <span>MultiLingua</span>
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#landingNav" aria-controls="landingNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="landingNav">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-3">
+          <li class="nav-item"><a class="nav-link fw-medium text-dark" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link fw-medium text-dark" href="#about">About Us</a></li>
+          <li class="nav-item"><a class="nav-link fw-medium text-dark" href="#services">Services</a></li>
+          <li class="nav-item"><a class="nav-link fw-medium text-dark" href="#languages">Languages</a></li>
+          <li class="nav-item"><a class="nav-link fw-medium text-dark" href="#pricing">Pricing</a></li>
+          <li class="nav-item"><a class="nav-link fw-medium text-dark" href="#contact">Contact</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-2">
+          <a href="login.html" class="btn btn-ml-primary px-4">
+            <i class="bi bi-box-arrow-in-right me-1"></i> Login
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero-section">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-7">
+          <div class="d-inline-flex align-items-center gap-2 px-3 py-1.5 rounded-pill mb-4" style="background: var(--ml-purple-soft); color: var(--ml-purple); font-weight: 600; font-size: 0.85rem;">
+            <i class="bi bi-translate"></i>
+            <span>Regional Customer Communication Platform</span>
+          </div>
+          <h1 class="display-5 fw-bold mb-3" style="line-height: 1.15; color: var(--ml-navy);">
+            Breaking Language Barriers. Connecting Businesses.
+          </h1>
+          <p class="lead text-muted mb-4" style="max-width: 580px; line-height: 1.65;">
+            MultiLingua helps businesses connect with customers through Tamil, Telugu and Kannada communication services.
+          </p>
+          <div class="d-flex flex-wrap gap-3 mb-4">
+            <a href="login.html" class="btn btn-ml-primary btn-lg px-4">
+              Get Started <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+            <a href="#services" class="btn btn-ml-outline btn-lg px-4">
+              Explore Services
+            </a>
+          </div>
+          <div class="d-flex flex-wrap gap-2 pt-2">
+            <span class="lang-pill"><span style="color: var(--ml-purple);">தமிழ்</span> Tamil</span>
+            <span class="lang-pill"><span style="color: var(--ml-purple);">తెలుగు</span> Telugu</span>
+            <span class="lang-pill"><span style="color: var(--ml-purple);">ಕನ್ನಡ</span> Kannada</span>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="ml-card p-4 shadow-lg border-0" style="background: #FFFFFF;">
+            <div class="d-flex justify-content-between align-items-center mb-3 pb-3 border-bottom">
+              <div>
+                <div class="small text-muted fw-medium">Live Operations Snapshot</div>
+                <div class="fw-bold fs-5 text-dark">South India Desk</div>
+              </div>
+              <span class="badge-soft-success small"><i class="bi bi-circle-fill me-1" style="font-size: 0.5rem;"></i>Active</span>
+            </div>
+            <div class="row g-3 mb-3">
+              <div class="col-6">
+                <div class="p-3 rounded-3" style="background: #F8FAFC; border: 1px solid var(--ml-border);">
+                  <div class="small text-muted mb-1">Calls Handled</div>
+                  <div class="fs-4 fw-bold tabular-nums" style="color: var(--ml-navy);">1,420+</div>
+                  <div class="small text-success fw-medium"><i class="bi bi-graph-up-arrow"></i> 96% SLA</div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="p-3 rounded-3" style="background: #F8FAFC; border: 1px solid var(--ml-border);">
+                  <div class="small text-muted mb-1">WhatsApp Chats</div>
+                  <div class="fs-4 fw-bold tabular-nums" style="color: var(--ml-purple);">6,850+</div>
+                  <div class="small text-muted fw-medium">Avg 3m reply</div>
+                </div>
+              </div>
+            </div>
+            <div class="p-3 rounded-3 d-flex align-items-center justify-content-between" style="background: #EEF2FF;">
+              <div class="d-flex align-items-center gap-2">
+                <i class="bi bi-shield-check fs-4" style="color: var(--ml-navy);"></i>
+                <div>
+                  <div class="fw-semibold small text-dark">Dedicated Role Portals</div>
+                  <div class="text-muted" style="font-size: 0.78rem;">Admin, Employee &amp; Client Dashboards</div>
+                </div>
+              </div>
+              <a href="login.html" class="btn btn-sm btn-ml-primary">Open</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About MultiLingua -->
+  <section id="about" class="py-5" style="background: var(--ml-bg);">
+    <div class="container py-4">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <h2 class="h2 fw-bold mb-3">About MultiLingua</h2>
+          <p class="text-muted mb-3" style="line-height: 1.7;">
+            Growing businesses across South India often lose leads and customer trust because support teams cannot converse fluently in regional languages. MultiLingua bridges that gap with trained bilingual specialists, structured enquiry workflows, and transparent client reporting.
+          </p>
+          <p class="text-muted mb-4" style="line-height: 1.7;">
+            From retail and healthcare to logistics and automotive, we manage your daily customer phone calls, WhatsApp enquiries, appointment scheduling, and follow-ups under one unified SaaS platform.
+          </p>
+          <div class="row g-3">
+            <div class="col-sm-6">
+              <div class="d-flex align-items-center gap-2 fw-semibold text-dark">
+                <i class="bi bi-check-circle-fill text-success"></i> Native Language Fluency
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="d-flex align-items-center gap-2 fw-semibold text-dark">
+                <i class="bi bi-check-circle-fill text-success"></i> Real-time Client Visibility
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="d-flex align-items-center gap-2 fw-semibold text-dark">
+                <i class="bi bi-check-circle-fill text-success"></i> Flexible Monthly Packages
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="d-flex align-items-center gap-2 fw-semibold text-dark">
+                <i class="bi bi-check-circle-fill text-success"></i> Verified Time Tracking
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="row g-3">
+            <div class="col-6">
+              <div class="ml-card p-4 text-center">
+                <div class="display-6 fw-bold tabular-nums mb-1" style="color: var(--ml-navy);">3</div>
+                <div class="small text-muted fw-medium">Regional Languages</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="ml-card p-4 text-center">
+                <div class="display-6 fw-bold tabular-nums mb-1" style="color: var(--ml-purple);">50+</div>
+                <div class="small text-muted fw-medium">Partner Businesses</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="ml-card p-4 text-center">
+                <div class="display-6 fw-bold tabular-nums mb-1" style="color: var(--ml-navy);">98.4%</div>
+                <div class="small text-muted fw-medium">Follow-up Completion</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="ml-card p-4 text-center">
+                <div class="display-6 fw-bold tabular-nums mb-1" style="color: var(--ml-purple);">3x</div>
+                <div class="small text-muted fw-medium">Faster Enquiry Resolution</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Services -->
+  <section id="services" class="py-5 bg-white">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5" style="max-width: 640px;">
+        <h2 class="h2 fw-bold mb-2">Our Services</h2>
+        <p class="text-muted">End-to-end regional customer communication tailored for modern businesses.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <div class="ml-card ml-card-hover p-4 h-100">
+            <div class="kpi-icon-box kpi-icon-navy mb-3"><i class="bi bi-headset"></i></div>
+            <h3 class="h5 fw-bold mb-2">Customer Enquiry Handling</h3>
+            <p class="text-muted small mb-0">Prompt inbound and outbound enquiry resolution with accurate regional context and structured CRM notes.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="ml-card ml-card-hover p-4 h-100">
+            <div class="kpi-icon-box kpi-icon-success mb-3"><i class="bi bi-whatsapp"></i></div>
+            <h3 class="h5 fw-bold mb-2">WhatsApp Enquiry Management</h3>
+            <p class="text-muted small mb-0">Fast WhatsApp business responses, catalog sharing, order tracking, and status updates in your customer&#39;s tongue.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="ml-card ml-card-hover p-4 h-100">
+            <div class="kpi-icon-box kpi-icon-purple mb-3"><i class="bi bi-telephone-outbound"></i></div>
+            <h3 class="h5 fw-bold mb-2">Follow-up Calls</h3>
+            <p class="text-muted small mb-0">Scheduled callback workflows to convert warm leads, confirm deliveries, and collect post-service feedback.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-6">
+          <div class="ml-card ml-card-hover p-4 h-100">
+            <div class="kpi-icon-box kpi-icon-warning mb-3"><i class="bi bi-calendar2-check"></i></div>
+            <h3 class="h5 fw-bold mb-2">Appointment Coordination</h3>
+            <p class="text-muted small mb-0">Seamless booking, reminders, and rescheduling for clinics, showrooms, and service centers.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-6">
+          <div class="ml-card ml-card-hover p-4 h-100">
+            <div class="kpi-icon-box kpi-icon-navy mb-3"><i class="bi bi-bar-chart-line"></i></div>
+            <h3 class="h5 fw-bold mb-2">Customer Communication Analytics</h3>
+            <p class="text-muted small mb-0">Dedicated client dashboards with monthly call logs, WhatsApp counts, working hours, and downloadable reports.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Languages We Support -->
+  <section id="languages" class="py-5" style="background: var(--ml-bg);">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5" style="max-width: 600px;">
+        <h2 class="h2 fw-bold mb-2">Languages We Support</h2>
+        <p class="text-muted">Native-level specialists covering major South Indian commercial markets.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="ml-card ml-card-hover p-4 h-100 text-center">
+            <div class="display-6 fw-bold mb-2" style="color: var(--ml-navy);">தமிழ்</div>
+            <h3 class="h5 fw-bold mb-2">Tamil</h3>
+            <p class="text-muted small mb-0">Serving Chennai, Coimbatore, Madurai, Trichy, and global Tamil-speaking customer bases.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="ml-card ml-card-hover p-4 h-100 text-center">
+            <div class="display-6 fw-bold mb-2" style="color: var(--ml-purple);">తెలుగు</div>
+            <h3 class="h5 fw-bold mb-2">Telugu</h3>
+            <p class="text-muted small mb-0">Covering Hyderabad, Visakhapatnam, Vijayawada, Tirupati, and growing Telugu markets.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="ml-card ml-card-hover p-4 h-100 text-center">
+            <div class="display-6 fw-bold mb-2" style="color: var(--ml-navy);">ಕನ್ನಡ</div>
+            <h3 class="h5 fw-bold mb-2">Kannada</h3>
+            <p class="text-muted small mb-0">Supporting Bengaluru, Mysuru, Mangaluru, Hubballi, and Karnataka regional enterprises.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose MultiLingua? -->
+  <section class="py-5 bg-white">
+    <div class="container py-4">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-5">
+          <h2 class="h2 fw-bold mb-3">Why Choose MultiLingua?</h2>
+          <p class="text-muted mb-0">Built like an enterprise SaaS platform so you get predictable pricing, trained specialists, and full operational transparency.</p>
+        </div>
+        <div class="col-lg-7">
+          <div class="row g-3">
+            <div class="col-sm-6">
+              <div class="p-3 rounded-4 border bg-light h-100">
+                <div class="fw-bold text-dark mb-1"><i class="bi bi-people text-primary me-2"></i>Dedicated Specialists</div>
+                <div class="small text-muted">Agents assigned directly to your business who learn your products and tone.</div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="p-3 rounded-4 border bg-light h-100">
+                <div class="fw-bold text-dark mb-1"><i class="bi bi-stopwatch text-primary me-2"></i>Tracked Working Hours</div>
+                <div class="small text-muted">Every session is timed and logged against your monthly package limits.</div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="p-3 rounded-4 border bg-light h-100">
+                <div class="fw-bold text-dark mb-1"><i class="bi bi-layers text-primary me-2"></i>Role-Based Portals</div>
+                <div class="small text-muted">Separate Admin, Employee, and Client interfaces for clean governance.</div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="p-3 rounded-4 border bg-light h-100">
+                <div class="fw-bold text-dark mb-1"><i class="bi bi-file-earmark-bar-graph text-primary me-2"></i>Monthly Reporting</div>
+                <div class="small text-muted">Clear call, WhatsApp, and payment histories available anytime.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Plans -->
+  <section id="pricing" class="py-5" style="background: var(--ml-bg);">
+    <div class="container py-4">
+      <div class="text-center mx-auto mb-5" style="max-width: 600px;">
+        <h2 class="h2 fw-bold mb-2">Pricing Plans</h2>
+        <p class="text-muted">Transparent monthly packages designed for startups, clinics, and growing enterprises.</p>
+      </div>
+      <div class="row g-4 align-items-stretch">
+        <div class="col-lg-4">
+          <div class="ml-card p-4 h-100 d-flex flex-column">
+            <div class="mb-3">
+              <span class="badge-soft-navy small">Starter</span>
+              <h3 class="h4 fw-bold mt-2 mb-1">Basic</h3>
+              <div class="display-6 fw-bold tabular-nums" style="color: var(--ml-navy);">₹2,000<span class="fs-6 fw-normal text-muted">/month</span></div>
+            </div>
+            <ul class="list-unstyled d-flex flex-column gap-2.5 mb-4 flex-grow-1 small">
+              <li><i class="bi bi-check2 text-success me-2"></i>200 WhatsApp messages</li>
+              <li class="text-muted"><i class="bi bi-x text-danger me-2"></i>No follow-up calls</li>
+              <li><i class="bi bi-check2 text-success me-2"></i>Basic communication support</li>
+            </ul>
+            <a href="login.html" class="btn btn-ml-outline w-100">Choose Basic</a>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="ml-card pricing-card-featured p-4 h-100 d-flex flex-column">
+            <div class="mb-3">
+              <span class="badge-soft-purple small">Most Popular</span>
+              <h3 class="h4 fw-bold mt-2 mb-1">Standard</h3>
+              <div class="display-6 fw-bold tabular-nums" style="color: var(--ml-navy);">₹4,000<span class="fs-6 fw-normal text-muted">/month</span></div>
+            </div>
+            <ul class="list-unstyled d-flex flex-column gap-2.5 mb-4 flex-grow-1 small">
+              <li><i class="bi bi-check2 text-success me-2"></i>500 WhatsApp messages</li>
+              <li><i class="bi bi-check2 text-success me-2"></i>Up to 50 calls</li>
+              <li><i class="bi bi-check2 text-success me-2"></i>Follow-up support</li>
+              <li><i class="bi bi-check2 text-success me-2"></i>Monthly report</li>
+            </ul>
+            <a href="login.html" class="btn btn-ml-accent w-100">Choose Standard</a>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="ml-card p-4 h-100 d-flex flex-column">
+            <div class="mb-3">
+              <span class="badge-soft-navy small">Enterprise</span>
+              <h3 class="h4 fw-bold mt-2 mb-1">Premium</h3>
+              <div class="display-6 fw-bold tabular-nums" style="color: var(--ml-navy);">₹7,000<span class="fs-6 fw-normal text-muted">/month</span></div>
+            </div>
+            <ul class="list-unstyled d-flex flex-column gap-2.5 mb-4 flex-grow-1 small">
+              <li><i class="bi bi-check2 text-success me-2"></i>1,000 WhatsApp messages</li>
+              <li><i class="bi bi-check2 text-success me-2"></i>Up to 100 calls</li>
+              <li><i class="bi bi-check2 text-success me-2"></i>Priority support</li>
+              <li><i class="bi bi-check2 text-success me-2"></i>Follow-up support</li>
+              <li><i class="bi bi-check2 text-success me-2"></i>Monthly report</li>
+            </ul>
+            <a href="login.html" class="btn btn-ml-primary w-100">Choose Premium</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Information -->
+  <section id="contact" class="py-5 bg-white">
+    <div class="container py-4">
+      <div class="row g-5">
+        <div class="col-lg-5">
+          <h2 class="h2 fw-bold mb-3">Contact MultiLingua</h2>
+          <p class="text-muted mb-4">Ready to launch Tamil, Telugu, and Kannada support for your business? Reach out to our onboarding team.</p>
+          <div class="d-flex flex-column gap-3">
+            <div class="d-flex align-items-start gap-3">
+              <div class="kpi-icon-box kpi-icon-navy"><i class="bi bi-geo-alt"></i></div>
+              <div>
+                <div class="fw-bold small">Headquarters</div>
+                <div class="text-muted small">Hosur, Tamil Nadu, India</div>
+              </div>
+            </div>
+            <div class="d-flex align-items-start gap-3">
+              <div class="kpi-icon-box kpi-icon-purple"><i class="bi bi-envelope"></i></div>
+              <div>
+                <div class="fw-bold small">Email</div>
+                <div class="text-muted small"><a href="mailto:v38134642@gmail.com" class="text-decoration-none text-muted">v38134642@gmail.com</a></div>
+              </div>
+            </div>
+            <div class="d-flex align-items-start gap-3">
+              <div class="kpi-icon-box kpi-icon-success"><i class="bi bi-telephone"></i></div>
+              <div>
+                <div class="fw-bold small">Phone</div>
+                <div class="text-muted small"><a href="tel:9786358839" class="text-decoration-none text-muted">9786358839</a></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-7">
+          <div class="ml-card p-4">
+            <h3 class="h5 fw-bold mb-3">Send an Enquiry</h3>
+            <form id="contactForm" novalidate>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label small fw-semibold">Full Name</label>
+                  <input type="text" class="form-control" id="cName" placeholder="e.g. Karthik Sundaram" required>
+                  <div class="invalid-feedback">Please enter your name.</div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small fw-semibold">Business Email</label>
+                  <input type="email" class="form-control" id="cEmail" placeholder="name@company.in" required>
+                  <div class="invalid-feedback">Please enter a valid email address.</div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small fw-semibold">Preferred Language(s)</label>
+                  <select class="form-select" id="cLang" required>
+                    <option value>Select primary language</option>
+                    <option>Tamil</option>
+                    <option>Telugu</option>
+                    <option>Kannada</option>
+                    <option>All Three Languages</option>
+                  </select>
+                  <div class="invalid-feedback">Please select a language.</div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small fw-semibold">Interested Plan</label>
+                  <select class="form-select" id="cPlan">
+                    <option>Basic (₹2,000/mo)</option>
+                    <option selected>Standard (₹4,000/mo)</option>
+                    <option>Premium (₹7,000/mo)</option>
+                  </select>
+                </div>
+                <div class="col-12">
+                  <label class="form-label small fw-semibold">Message</label>
+                  <textarea class="form-control" id="cMsg" rows="3" placeholder="Tell us about your daily call and WhatsApp volume..." required></textarea>
+                  <div class="invalid-feedback">Please enter a brief message.</div>
+                </div>
+                <div class="col-12">
+                  <button type="submit" class="btn btn-ml-primary px-4">Submit Enquiry</button>
+                </div>
+              </div>
+            </form>
+            <div id="contactSuccess" class="alert alert-success mt-3 d-none mb-0 small">
+              <i class="bi bi-check-circle-fill me-2"></i>Thank you! Our MultiLingua onboarding specialist will contact you shortly.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-4 border-top" style="background: var(--ml-navy); color: rgba(255,255,255,0.85);">
+    <div class="container">
+      <div class="row align-items-center gy-3">
+        <div class="col-md-6">
+          <div class="fw-bold text-white mb-1">MultiLingua Communication Services</div>
+          <div class="small" style="color: rgba(255,255,255,0.65);">Tamil • Telugu • Kannada Business Communication Platform</div>
+        </div>
+        <div class="col-md-6 text-md-end small">
+          <a href="#services" class="text-decoration-none text-white-50 me-3">Services</a>
+          <a href="#pricing" class="text-decoration-none text-white-50 me-3">Pricing</a>
+          <a href="login.html" class="text-decoration-none text-white-50">Portal Login</a>
+          <div class="mt-1 text-white-50">© 2026 MultiLingua. All rights reserved.</div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/config.js"></script>
+  <script>
+    document.getElementById('contactForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      if (!this.checkValidity()) {
+        this.classList.add('was-validated');
+        return;
+      }
+
+      const payload = {
+        name: document.getElementById('cName').value.trim(),
+        email: document.getElementById('cEmail').value.trim(),
+        language: document.getElementById('cLang').value,
+        plan: document.getElementById('cPlan').value,
+        message: document.getElementById('cMsg').value.trim()
+      };
+
+      const successBox = document.getElementById('contactSuccess');
+      try {
+        const res = await apiFetch('/api/enquiry', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) {
+          throw new Error(data.error || 'Failed to submit enquiry.');
+        }
+        successBox.classList.remove('d-none', 'alert-danger');
+        successBox.classList.add('alert-success');
+        successBox.innerHTML = '<i class="bi bi-check-circle-fill me-2"></i>Thank you! Our MultiLingua onboarding specialist will contact you shortly.';
+        this.reset();
+        this.classList.remove('was-validated');
+      } catch (err) {
+        successBox.classList.remove('d-none', 'alert-success');
+        successBox.classList.add('alert-danger');
+        successBox.innerHTML = '<i class="bi bi-exclamation-triangle-fill me-2"></i>' + (err.message || 'Unable to submit enquiry. Please try again.');
+      }
+    });
+  </script>
+
+
+</body></html>
